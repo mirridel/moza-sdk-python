@@ -1,10 +1,8 @@
 import ctypes
 from dataclasses import dataclass
+from .core import _lib as moza
 
-# Загружаем DLL (путь можно скорректировать)
-moza = ctypes.WinDLL("C:\\Dev\\Projects\\Python\\something_lab2\\SDK_Python\\MOZA_API_C.dll")
-
-# Заглушки для вспомогательных типов (замени на реальные определения из SDK!)
+# Placeholders
 class HIDButton(ctypes.Structure):
     _fields_ = [("state", ctypes.c_uint8)]
 
@@ -20,8 +18,7 @@ class HIDMultiSegmentKnob(ctypes.Structure):
 class GEAR(ctypes.c_int):
     pass
 
-# Основная структура HIDData
-@dataclass
+# Structure HIDData
 class HIDData(ctypes.Structure):
     _fields_ = [
         ("fSteeringWheelAngle", ctypes.c_float),
@@ -55,14 +52,17 @@ class HIDData(ctypes.Structure):
         ("buttonHandbrake", ctypes.c_bool),
     ]
 
-    # Привязка функции
-moza.getHIDData_C.argtypes = [ctypes.POINTER(ctypes.c_int)]  # err (out)
+# Methods
+moza.getHIDData_C.argtypes = [ctypes.POINTER(ctypes.c_int)]
 moza.getHIDData_C.restype = ctypes.POINTER(HIDData)
 
 def get_hid_data():
     """
-    Получить HID‑данные за текущий цикл.
-    Возвращает (HIDData, код ошибки).
+    Get HID data for the current cycle.
+    Returns (HIDData, error code).
+    Example:
+        data, err = get_hid_data()
+        print('Steering angle:', data.fSteeringWheelAngle)
     """
     err = ctypes.c_int(0)
     ptr = moza.getHIDData_C(ctypes.byref(err))

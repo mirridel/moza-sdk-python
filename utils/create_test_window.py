@@ -12,17 +12,15 @@ def get_hwnd():
 
     raw_hwnd = win32gui.CreateWindow(
         class_atom,
-        "Test Game Window",                # Заголовок окна
+        "Test Window",
         win32con.WS_OVERLAPPEDWINDOW,
         100, 100, 800, 600,
         0, 0, 0, None
     )
 
-    # Показать и активировать окно
     win32gui.ShowWindow(raw_hwnd, win32con.SW_SHOW)
     win32gui.SetForegroundWindow(raw_hwnd)
 
-    # Проверим валидность
     if not win32gui.IsWindow(raw_hwnd):
         raise RuntimeError("Созданный HWND недействителен")
 

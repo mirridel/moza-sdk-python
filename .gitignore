@@ -1,3 +1,6 @@
 .venv
-__pycache__
-.vscode
+__pycache__/
+.vscode/
+*.pyc
+*.pyo
+*.pyd
